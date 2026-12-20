@@ -12,6 +12,7 @@ public class SloganSAPDbContext : DbContext
     public DbSet<Product> Products => Set<Product>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<Payment> Payments => Set<Payment>();
+    public DbSet<Users> Users => Set<Users>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -21,6 +22,8 @@ public class SloganSAPDbContext : DbContext
         {
             entity.Property(p => p.Price).HasColumnType("decimal(18,2)");
         });
+
+        modelBuilder.Entity<Users>().HasIndex(u => u.Email).IsUnique();
 
         modelBuilder.Entity<Order>(entity =>
         {
